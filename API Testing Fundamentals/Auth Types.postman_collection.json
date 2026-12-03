@@ -1,0 +1,126 @@
+{
+  "info": {
+    "_postman_id": "c22a9072-0c9a-4884-a111-5e641e5859a1",
+    "name": "Auth Types",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52761576",
+    "_collection_link": "https://go.postman.co/collection/52761576-c22a9072-0c9a-4884-a111-5e641e5859a1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "JWT Auth Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 - Successful Login\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Test 2: Parse response structure and securely save JWT dynamically\r",
+              "pm.test(\"Token is generated and stored successfully\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    \r",
+              "    // Assert that the server returned a success status and token string\r",
+              "    pm.expect(jsonData.success).to.eql(true);\r",
+              "    pm.expect(jsonData.data.token).to.be.a('string');\r",
+              "    \r",
+              "    // Dynamically store the token into the active collection environment variables\r",
+              "    pm.environment.set(\"jwt_token\", jsonData.data.token);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"Secure@123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/functions/v1/student-api",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "functions",
+            "v1",
+            "student-api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Bearer Token (Automated Token chaining)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Bearer Token (Pre-Request Script)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Bearer Token (Static/ Quick One-Off Checks)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearer_token",
+      "value": "",
+      "disabled": true
+    },
+    {
+      "key": "bearer_token",
+      "value": ""
+    }
+  ]
+}
